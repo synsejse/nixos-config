@@ -3,7 +3,10 @@
 {
   boot = {
     kernelPackages = pkgs.linuxPackages_cachyos;
-    tmp.useTmpfs = true;
+    tmp = {
+      useTmpfs = false;
+      cleanOnBoot = true;
+    };
 
     lanzaboote = {
       enable = true;

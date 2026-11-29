@@ -27,6 +27,8 @@
     enableNotifications = true;
   };
 
+  services.tuptime.enable = true;
+
   zramSwap = {
     enable = true;
     memoryPercent = 25;

@@ -15,6 +15,7 @@
     ./desktop/plasma.nix
     ./desktop/kwallet.nix
     ./desktop/audio.nix
+    ./desktop/activitywatch.nix
 
     ./virtualisation.nix
     ./gaming.nix
