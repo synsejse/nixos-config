@@ -47,5 +47,13 @@
     # Nix language server and formatter
     nixd
     nixfmt
+
+    # Slang shading language compiler and language server
+    shader-slang
+
+    # PHP runtime, Composer and language server
+    php
+    php.packages.composer
+    phpactor
   ];
 }
