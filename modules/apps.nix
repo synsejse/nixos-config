@@ -5,8 +5,8 @@ let
 in
 {
   users.users.synse.packages = with pkgs; [
-    linuxblaster-control
-    razerr-rs
+    # linuxblaster-control
+    # razerr-rs
     (discord.override {
       withOpenASAR = true;
       withVencord = true;
@@ -54,11 +54,11 @@ in
   };
 
   # Make the monitor available for D-Bus activation without enabling login startup.
-  systemd.packages = [ pkgs.razerr-rs ];
-  services.dbus.packages = [ pkgs.razerr-rs ];
+  # systemd.packages = [ pkgs.razerr-rs ];
+  # services.dbus.packages = [ pkgs.razerr-rs ];
 
   # Sound Blaster X4 control port for the desktop session; ModemManager ignores it.
-  services.udev.packages = [ pkgs.linuxblaster-control ];
+  # services.udev.packages = [ pkgs.linuxblaster-control ];
 
   systemd.user.services."app-com.mitchellh.ghostty" = {
     overrideStrategy = "asDropin";
