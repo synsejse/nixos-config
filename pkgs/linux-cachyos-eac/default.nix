@@ -14,6 +14,8 @@
   runCommand,
   zstd,
   kmod,
+  sbsigntool,
+  cachyos-eac-boot,
   # Passed by NixOS's boot.kernelPackages override. A prebuilt kernel cannot
   # honour patches or a randstruct seed, so they are accepted and ignored.
   randstructSeed ? "",
@@ -120,6 +122,18 @@ stdenvNoCC.mkDerivation {
     depmod -b $out -F $out/System.map ${modDirVersion}
 
     runHook postInstall
+  '';
+
+  # The firmware only starts this kernel if it is signed under the CachyOS
+  # EAC CA that was enrolled in the Secure Boot database. Refuse to build
+  # anything else, such as a release signed after a certificate change, so an
+  # update can never install a kernel that would not boot.
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ sbsigntool ];
+  installCheckPhase = ''
+    runHook preInstallCheck
+    sbverify --cert ${cachyos-eac-boot}/cachyos-eac-ca.crt $out/bzImage
+    runHook postInstallCheck
   '';
 
   passthru = {

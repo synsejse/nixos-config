@@ -8,8 +8,7 @@ the packages; `../modules/apps.nix` selects desktop applications for this host.
   certificate, unmodified. `../modules/eac.nix` installs the loader on the ESP.
 - `linux-cachyos-eac`: CachyOS's prebuilt Easy Anti-Cheat kernel and modules,
   repackaged byte for byte so their signatures stay valid. It is the system
-  kernel. The version and hashes are pinned by hand and are not touched by the
-  update command below.
+  kernel. The build fails unless the image is signed under the CachyOS EAC CA.
 - `mocktail`: upstream's package from the pinned release tag, wrapped so the
   runtime and its helpers find their graphics libraries and each other.
 - `mocktail-vr`: pinned upstream VR source, pinned vendored dependencies, the
@@ -38,10 +37,10 @@ nix run /etc/nixos#update
 ```
 
 This updates all flake inputs, including Nixpkgs, Chaotic, Spicetify, razerr-rs,
-and Linuxblaster Control. It checks the latest stable Mocktail release, updates
-the T3 Code nightly and Mocktail VR branch pins and hashes, then builds the full
-NixOS system. Mocktail VR's submodules follow the selected upstream revision
-automatically.
+and Linuxblaster Control. It checks the latest stable Mocktail release and the
+current CachyOS EAC kernel, updates the T3 Code nightly and Mocktail VR branch
+pins and hashes, then builds the full NixOS system. Mocktail VR's submodules
+follow the selected upstream revision automatically.
 
 The command edits `flake.nix`, `flake.lock`, and the custom package definitions as
 needed. It does not commit, push, or activate a system generation. No timer is
