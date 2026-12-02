@@ -36,11 +36,11 @@ Run from any directory, without sudo:
 nix run /etc/nixos#update
 ```
 
-This updates all flake inputs, including Nixpkgs, Chaotic, Spicetify, razerr-rs,
-and Linuxblaster Control. It checks the latest stable Mocktail release and the
-current CachyOS EAC kernel, updates the T3 Code nightly and Mocktail VR branch
-pins and hashes, then builds the full NixOS system. Mocktail VR's submodules
-follow the selected upstream revision automatically.
+This updates all flake inputs, including Nixpkgs, Chaotic and Spicetify. It
+checks the latest stable Mocktail release and the current CachyOS EAC kernel,
+updates the T3 Code nightly and Mocktail VR branch pins and hashes, then builds
+the full NixOS system. Mocktail VR's submodules follow the selected upstream
+revision automatically.
 
 The command edits `flake.nix`, `flake.lock`, and the custom package definitions as
 needed. It does not commit, push, or activate a system generation. No timer is

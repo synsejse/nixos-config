@@ -8,14 +8,6 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    razerr-rs = {
-      url = "github:synsejse/razerr-rs/main";
-      flake = false;
-    };
-    linuxblaster-control = {
-      url = "github:synsejse/linuxblaster_control/main";
-      flake = false;
-    };
     mocktail = {
       url = "github:komaruworld/mocktail/1.0.5";
       flake = false;

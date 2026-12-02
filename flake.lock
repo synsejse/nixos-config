@@ -56,23 +56,6 @@
         "type": "github"
       }
     },
-    "linuxblaster-control": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793992159,
-        "narHash": "sha256-umx2kl+ITzjE7aaBViIyjLJsAu28z2ZBa6jTBjrloTc=",
-        "owner": "synsejse",
-        "repo": "linuxblaster_control",
-        "rev": "deab3bd5b0fd6810c6ec457ca7309e01b7c6502a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "synsejse",
-        "ref": "main",
-        "repo": "linuxblaster_control",
-        "type": "github"
-      }
-    },
     "mocktail": {
       "flake": false,
       "locked": {
@@ -119,30 +102,11 @@
         "type": "github"
       }
     },
-    "razerr-rs": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793819755,
-        "narHash": "sha256-YhwSuzbIB21+k9HTzixFuUN2Va3fDrxfWPFt+5R5fN4=",
-        "owner": "synsejse",
-        "repo": "razerr-rs",
-        "rev": "af37c8907ab2d9f1801826d57be135e4bd63c874",
-        "type": "github"
-      },
-      "original": {
-        "owner": "synsejse",
-        "ref": "main",
-        "repo": "razerr-rs",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "chaotic": "chaotic",
-        "linuxblaster-control": "linuxblaster-control",
         "mocktail": "mocktail",
         "nixpkgs": "nixpkgs_2",
-        "razerr-rs": "razerr-rs",
         "spicetify-nix": "spicetify-nix"
       }
     },
