@@ -50,6 +50,10 @@
           pkgs.icu
           # LiMusic bundles libgcrypt but expects this dependency from the host.
           pkgs.libgpg-error
+          # The Epic Games Launcher runs GE-Proton directly in this environment,
+          # without a Steam runtime; Wine needs GnuTLS for HTTPS and libunwind.
+          pkgs.gnutls
+          pkgs.libunwind
         ];
       };
     };
