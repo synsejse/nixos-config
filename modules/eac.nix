@@ -11,6 +11,8 @@
 #
 # NixOS's systemd-boot module writes the menu entries and copies each
 # generation's kernel to the ESP unchanged, which keeps its signature valid.
+# The kernel only loads modules CachyOS signed at build time, so out-of-tree
+# modules (boot.extraModulePackages) cannot be used.
 #
 # Secure Boot stays on. The firmware keys are this machine's own, managed with
 # sbctl in /var/lib/sbctl; the CachyOS EAC CA was added to the Secure Boot db:
@@ -43,11 +45,6 @@ in
     "integrity"
     "bpf"
   ];
-
-  # This kernel only loads modules CachyOS signed at build time, so nothing
-  # built out of tree can be used, including the driver in ./hardware/openrazer.
-  boot.extraModulePackages = lib.mkForce [ ];
-  hardware.openrazer.enable = lib.mkForce false;
 
   # bootctl installs the systemd-boot that Nix built, which is unsigned and
   # which the firmware would refuse. Put CachyOS's signed build in its place

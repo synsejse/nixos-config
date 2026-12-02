@@ -10,7 +10,6 @@
 
     ./hardware/amd.nix
     ./hardware/peripherals.nix
-    ./hardware/openrazer
 
     ./desktop/plasma.nix
     ./desktop/kwallet.nix
