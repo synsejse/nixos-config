@@ -19,6 +19,7 @@
 
     ./virtualisation.nix
     ./gaming.nix
+    ./eac.nix
     ./apps.nix
     ./coding
   ];

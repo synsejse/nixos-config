@@ -14,10 +14,7 @@ import urllib.request
 def update_release_inputs(repo: Path) -> None:
     flake = repo / "flake.nix"
     original = text = flake.read_text()
-    for name, upstream in (
-        ("mocktail", "komaruworld/mocktail"),
-        ("lanzaboote", "nix-community/lanzaboote"),
-    ):
+    for name, upstream in (("mocktail", "komaruworld/mocktail"),):
         headers = {"Accept": "application/vnd.github+json", "User-Agent": "nixos-update"}
         if token := os.environ.get("GITHUB_TOKEN"):
             headers["Authorization"] = f"Bearer {token}"

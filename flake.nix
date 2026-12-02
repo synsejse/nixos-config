@@ -20,17 +20,12 @@
       url = "github:komaruworld/mocktail/1.0.5";
       flake = false;
     };
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      lanzaboote,
       chaotic,
       ...
     }@inputs:
@@ -73,7 +68,6 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/nixos
-          lanzaboote.nixosModules.lanzaboote
           chaotic.nixosModules.default
           inputs.spicetify-nix.nixosModules.default
         ];
