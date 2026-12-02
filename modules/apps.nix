@@ -32,7 +32,12 @@ in
     zip
   ];
 
-  environment.systemPackages = [ pkgs.mpv ];
+  environment.systemPackages = [
+    pkgs.mpv
+    # With the tools for every file system it can handle. System-wide so that
+    # polkit finds the policy that lets it start as root.
+    pkgs.gparted-full
+  ];
 
   programs.spicetify = {
     enable = true;
