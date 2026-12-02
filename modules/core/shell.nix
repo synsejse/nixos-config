@@ -27,5 +27,14 @@
     gh
     scrcpy
     dmg2img
+    tealdeer
   ];
+
+  # tealdeer (`tldr`): once `tldr --update` has fetched the pages, refresh them monthly.
+  environment.etc."tealdeer/config.toml".text = ''
+    [updates]
+    auto_update = true
+    auto_update_interval_hours = 720
+  '';
+  environment.variables.TEALDEER_CONFIG_DIR = "/etc/tealdeer";
 }
