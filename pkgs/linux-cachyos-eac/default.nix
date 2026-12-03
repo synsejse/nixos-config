@@ -24,7 +24,7 @@
 }:
 
 let
-  version = "7.3.5";
+  version = "7.3.7";
   pkgrel = "2";
   modDirVersion = "${version}-${pkgrel}-cachyos-eac";
 
@@ -37,13 +37,13 @@ let
 
   src = fetchurl {
     urls = cachyosPackage "linux-cachyos-eac-${version}-${pkgrel}-x86_64.pkg.tar.zst";
-    hash = "sha256-i5PoJSXsbmdX1rHY+yLGG0cJ+7YjmuqZEX6d+ZIHi/k=";
+    hash = "sha256-F0tSYYjsobYz0JxiVoXHLpS7inQElZCSAFJGyK2CUT8=";
   };
 
   # Only used for .config and System.map.
   headers = fetchurl {
     urls = cachyosPackage "linux-cachyos-eac-headers-${version}-${pkgrel}-x86_64.pkg.tar.zst";
-    hash = "sha256-F0nwT1vPCVEtlC9f8vEVgtZYlyl16UaV9VWWkyS51DA=";
+    hash = "sha256-KTaJTo9D6PPK6Am0BeDYnh1IfO2i34+rwHSuJUw6U4I=";
   };
 
   buildFiles =
