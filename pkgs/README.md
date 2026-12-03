@@ -36,15 +36,21 @@ Run from any directory, without sudo:
 nix run /etc/nixos#update
 ```
 
-This updates all flake inputs, including Nixpkgs, Chaotic and Spicetify. It
-checks the latest stable Mocktail release and the current CachyOS EAC kernel,
-updates the T3 Code nightly and Mocktail VR branch pins and hashes, then builds
-the full NixOS system. Mocktail VR's submodules follow the selected upstream
-revision automatically.
+The updater checks all flake inputs and the pins for Mocktail, the CachyOS EAC
+kernel, T3 Code nightly, Pangolin Client, and Mocktail VR in a temporary copy.
+It lists each proposed update with its current and new version or revision.
+It also compares this host's system-wide packages and per-user packages
+declared in NixOS under the current and proposed pins. The table shows version
+changes, additions, removals, and same-version rebuilds.
+Enter `y` to apply the displayed changes and build the full NixOS system.
+Press Enter to cancel. When all sources are current, the command exits
+without building. Mocktail VR's submodules follow its selected revision.
 
 The command edits `flake.nix`, `flake.lock`, and the custom package definitions as
-needed. It does not commit, push, or activate a system generation. No timer is
-enabled; run it whenever you want to update.
+needed. After a successful build, a second prompt lists the changed files and
+the destination branch. Enter `y` to commit those files and push, or press
+Enter to keep the edits local. Other staged files stay staged. If an updated
+file already had local edits, review and commit it manually.
 
 After a successful build, activate through your usual NixOS rebuild:
 
@@ -53,8 +59,7 @@ sudo nixos-rebuild switch --flake /etc/nixos#nixos
 ```
 
 Restart updated applications after activation; reboot for kernel and desktop
-updates. Commit the configuration changes when you want to keep or share the
-update. With a config clone elsewhere, pass its path:
+updates. With a config clone elsewhere, pass its path:
 
 ```sh
 nix run /path/to/nixos-config#update -- /path/to/nixos-config
