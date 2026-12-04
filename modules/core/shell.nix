@@ -10,6 +10,9 @@
       pinentryPackage = pkgs.pinentry-qt;
       settings = {
         allow-preset-passphrase = "";
+        # Keys are local (unlocked via KWallet); probing USB devices for smartcards
+        # can wedge gpg-agent's SSH socket if any USB device stalls in the kernel.
+        disable-scdaemon = "";
         # Effectively the entire login session (68 years); zero disables caching.
         default-cache-ttl = 2147483647;
         max-cache-ttl = 2147483647;

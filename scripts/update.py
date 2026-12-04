@@ -317,7 +317,18 @@ def offer_publish(repo: Path, context: tuple[str, str] | None, paths: list[str],
         cwd=repo, check=True,
     )
     commit = git_output(repo, "rev-parse", "HEAD")
-    if subprocess.run(["git", "push", "--", remote, f"{commit}:{destination}"], cwd=repo).returncode:
+    target = f"{remote}/{destination.removeprefix('refs/heads/')}"
+    print(f"Pushing {commit[:12]} to {target}…", flush=True)
+    try:
+        push = subprocess.run(
+            ["git", "push", "--", remote, f"{commit}:{destination}"],
+            cwd=repo, timeout=60,
+        )
+    except subprocess.TimeoutExpired:
+        raise ValueError(
+            f"Update commit {commit[:12]} was created locally. Git push timed out after 60s."
+        ) from None
+    if push.returncode:
         raise ValueError(f"Update commit {commit[:12]} was created locally. Git push failed.")
 
 
