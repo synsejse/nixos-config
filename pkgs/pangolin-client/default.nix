@@ -18,11 +18,11 @@
 
 stdenv.mkDerivation rec {
   pname = "pangolin-client";
-  version = "0.4.0";
+  version = "0.4.1";
 
   src = fetchurl {
     url = "https://github.com/fosrl/windows-linux/releases/download/linux-${version}/pangolin-client-amd64-${version}.deb";
-    hash = "sha256-V6tIv+4PPH52k9H0e5miGHimcNBbyVUgJ7QUwOgbvHY=";
+    hash = "sha256-ov7iwNGwhJEcmgoJFT1xsxzdZWneWkrx4Je/bosb5tc=";
   };
 
   nativeBuildInputs = [

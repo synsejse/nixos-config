@@ -39,11 +39,11 @@
 
 stdenv.mkDerivation rec {
   pname = "t3code";
-  version = "0.1.16-nightly.20261209.5954";
+  version = "0.1.16-nightly.20261210.6017";
 
   src = fetchurl {
     url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-amd64.deb";
-    hash = "sha256-xgJmQgNhymdQZNAbvqsUbaFS11PRVcaMFVNx7UolLZU=";
+    hash = "sha256-GI/Z7Bxs1rQAoaEx9PcolbABHO1jZ7gansL8ZLRe0J8=";
   };
 
   nativeBuildInputs = [
