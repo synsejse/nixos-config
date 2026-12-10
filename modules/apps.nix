@@ -5,10 +5,6 @@ let
 in
 {
   users.users.synse.packages = with pkgs; [
-    (discord.override {
-      withOpenASAR = true;
-      withVencord = true;
-    })
     mocktail
     mocktail-vr
     saidler-vpn

@@ -15,6 +15,7 @@
     ./desktop/kwallet.nix
     ./desktop/audio.nix
     ./desktop/activitywatch.nix
+    ./desktop/discord-phoenix.nix
 
     ./virtualisation.nix
     ./gaming.nix
