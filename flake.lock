@@ -107,7 +107,8 @@
         "chaotic": "chaotic",
         "mocktail": "mocktail",
         "nixpkgs": "nixpkgs_2",
-        "spicetify-nix": "spicetify-nix"
+        "spicetify-nix": "spicetify-nix",
+        "t3-discord": "t3-discord"
       }
     },
     "spicetify-nix": {
@@ -143,6 +144,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "t3-discord": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797021864,
+        "narHash": "sha256-d4CG3f03FyuBYPqiDAUTCDCdrsSLaVWDyppGTwM/CN8=",
+        "owner": "synsejse",
+        "repo": "t3-discord",
+        "rev": "a5e61cb8c669b7b8a10d09a381a5576ab4624adb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "synsejse",
+        "repo": "t3-discord",
         "type": "github"
       }
     }

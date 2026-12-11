@@ -16,6 +16,7 @@
     ./desktop/audio.nix
     ./desktop/activitywatch.nix
     ./desktop/discord-phoenix.nix
+    ./desktop/t3-discord.nix
 
     ./virtualisation.nix
     ./gaming.nix

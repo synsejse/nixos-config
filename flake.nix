@@ -12,6 +12,10 @@
       url = "github:komaruworld/mocktail/1.0.5";
       flake = false;
     };
+    t3-discord = {
+      url = "github:synsejse/t3-discord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -62,6 +66,7 @@
           ./hosts/nixos
           chaotic.nixosModules.default
           inputs.spicetify-nix.nixosModules.default
+          inputs.t3-discord.nixosModules.default
         ];
       };
     };
