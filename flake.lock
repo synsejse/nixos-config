@@ -154,11 +154,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797023452,
-        "narHash": "sha256-syCNMgyJKRxbRSBFu8FzsJRr3xkhGeemLySZNrjqX74=",
+        "lastModified": 1797025647,
+        "narHash": "sha256-hZ6cRSg8eQ0Gy4z88DIqaeFBWNiRmirmGwWIwOxjl14=",
         "owner": "synsejse",
         "repo": "t3-discord",
-        "rev": "3e0a505a6b0655fa038d539e8be8aded4ecdaee6",
+        "rev": "4b4a20298645af03f1483db7f439e7e49d88df91",
         "type": "github"
       },
       "original": {
