@@ -24,8 +24,8 @@
 }:
 
 let
-  version = "7.3.7";
-  pkgrel = "3";
+  version = "7.3.9";
+  pkgrel = "1";
   modDirVersion = "${version}-${pkgrel}-cachyos-eac";
 
   # The mirror only carries the newest release; a release moves to the
@@ -37,13 +37,13 @@ let
 
   src = fetchurl {
     urls = cachyosPackage "linux-cachyos-eac-${version}-${pkgrel}-x86_64.pkg.tar.zst";
-    hash = "sha256-HwFpVfMGTW0ui8KSYP62ps7hXAXOqGVqk1t1kNNNTMM=";
+    hash = "sha256-JaghjkGuXOTRzRzD6GvsHj2mEIbxEf8udTNBuUBxjHs=";
   };
 
   # Only used for .config and System.map.
   headers = fetchurl {
     urls = cachyosPackage "linux-cachyos-eac-headers-${version}-${pkgrel}-x86_64.pkg.tar.zst";
-    hash = "sha256-ti47O9YNXcJ2No9Z6FB6GKnHRYm3Id+Hf8iPH+nbyF8=";
+    hash = "sha256-Ox0HmJlqeC9ym6cBy+F0kgIYy1oE5ZSG8ouDdy/Uvow=";
   };
 
   buildFiles =
