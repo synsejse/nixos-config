@@ -1,7 +1,8 @@
 { pkgs, inputs, ... }:
 
 let
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  system = pkgs.stdenv.hostPlatform.system;
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${system};
 in
 {
   users.users.synse.packages = with pkgs; [
@@ -27,6 +28,7 @@ in
   ];
 
   environment.systemPackages = [
+    inputs.ardia.packages.${system}.ardia
     pkgs.mpv
     # With the tools for every file system it can handle. System-wide so that
     # polkit finds the policy that lets it start as root.
