@@ -11,7 +11,6 @@ in
     saidler-vpn
     ghostty
     spicetify-cli
-    google-chrome
     mission-center
     qbittorrent
     t3code
