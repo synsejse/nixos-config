@@ -28,6 +28,7 @@
     fastfetch
     git
     gh
+    forgejo-cli
     scrcpy
     dmg2img
     tealdeer
