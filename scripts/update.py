@@ -17,6 +17,10 @@ import urllib.error
 import urllib.request
 
 CACHYOS_REPO = "https://mirror.cachyos.org/repo/x86_64/cachyos"
+DISCORD_MANIFEST = (
+    "https://updates.discord.com/distributions/phoenix/manifests/latest"
+    "?channel=stable&platform=linux&arch=x64"
+)
 
 
 def update_release_inputs(repo: Path) -> None:
@@ -132,7 +136,44 @@ def update_cachyos_eac_kernel(repo: Path) -> None:
         package.write_text(text)
 
 
-PACKAGES = ("linux-cachyos-eac", "linux-cachyos-eac-nvidia-open", "t3code", "pangolin-client", "mocktail-vr")
+def update_discord_phoenix(repo: Path) -> None:
+    """Pin Discord Phoenix to the build Discord's stable channel currently offers."""
+    request = urllib.request.Request(DISCORD_MANIFEST, headers={"User-Agent": "nixos-update"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        manifest = json.load(response)
+    if manifest.get("required_modules"):
+        raise ValueError("Discord Phoenix now needs separate modules, which the package doesn't install")
+    build = manifest["full"]
+    version = ".".join(str(int(part)) for part in build["host_version"])
+    # Discord serves the same package from two hosts.
+    path = f"discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro"
+    if build["url"] not in (f"https://stable.dl2.{path}", f"https://dl.{path}"):
+        raise ValueError(f"Unexpected Discord Phoenix download URL: {build['url']!r}")
+    if not re.fullmatch(r"[0-9a-f]{64}", build["package_sha256"]):
+        raise ValueError(f"Unexpected Discord Phoenix checksum: {build['package_sha256']!r}")
+    checksum = "sha256-" + base64.b64encode(bytes.fromhex(build["package_sha256"])).decode()
+
+    package = repo / "pkgs/discord-phoenix/default.nix"
+    original = text = package.read_text()
+    for pattern, replacement in (
+        (r'(\n  version = ")[^"]+(";)', version),
+        (r'(\n    hash = ")[^"]+(";)', checksum),
+    ):
+        text, count = re.subn(pattern, lambda m: m.group(1) + replacement + m.group(2), text)
+        if count != 1:
+            raise ValueError(f"Could not update {package}: no single match for {pattern}")
+    if text != original:
+        package.write_text(text)
+
+
+PACKAGES = (
+    "linux-cachyos-eac",
+    "linux-cachyos-eac-nvidia-open",
+    "discord-phoenix",
+    "t3code",
+    "pangolin-client",
+    "mocktail-vr",
+)
 SOURCES = ("flake.nix", "flake.lock", *(f"pkgs/{name}/default.nix" for name in PACKAGES))
 
 
@@ -367,6 +408,7 @@ def check_source(repo: Path, label: str, *args: str) -> None:
 def update_sources(repo: Path) -> None:
     update_release_inputs(repo)
     update_cachyos_eac_kernel(repo)
+    update_discord_phoenix(repo)
     check_source(repo, "flake inputs", "nix", "flake", "update")
     check_source(
         repo, "T3 Code nightly", "nix-update", "--file", "update-packages.nix", "--version=unstable",

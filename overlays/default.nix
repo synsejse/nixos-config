@@ -8,6 +8,7 @@
         mocktailSource = inputs.mocktail;
       };
       mocktail-vr = final.callPackage ../pkgs/mocktail-vr { };
+      discord-phoenix = final.callPackage ../pkgs/discord-phoenix { };
       android-device-sdk = final.callPackage ../pkgs/android-device-sdk { };
       t3code = final.callPackage ../pkgs/t3code { };
       pangolin-client = final.callPackage ../pkgs/pangolin-client { };
