@@ -13,6 +13,7 @@
       pangolin-client = final.callPackage ../pkgs/pangolin-client { };
       saidler-vpn = final.callPackage ../pkgs/saidler-vpn { };
       linux-cachyos-eac = final.callPackage ../pkgs/linux-cachyos-eac { };
+      linux-cachyos-eac-nvidia-open = final.callPackage ../pkgs/linux-cachyos-eac-nvidia-open { };
       linuxPackages_cachyos-eac = final.linuxPackagesFor final.linux-cachyos-eac;
       cachyos-eac-boot = final.callPackage ../pkgs/cachyos-eac-boot { };
     })

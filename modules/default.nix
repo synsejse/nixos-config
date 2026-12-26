@@ -8,7 +8,7 @@
     ./core/shell.nix
     ./core/system.nix
 
-    ./hardware/amd.nix
+    ./hardware/nvidia.nix
     ./hardware/peripherals.nix
 
     ./desktop/plasma.nix

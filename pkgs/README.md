@@ -9,6 +9,9 @@ the packages; `../modules/apps.nix` selects desktop applications for this host.
 - `linux-cachyos-eac`: CachyOS's prebuilt Easy Anti-Cheat kernel and modules,
   repackaged byte for byte so their signatures stay valid. It is the system
   kernel. The build fails unless the image is signed under the CachyOS EAC CA.
+- `linux-cachyos-eac-nvidia-open`: NVIDIA's open kernel modules from the same
+  CachyOS release, as that kernel only loads modules signed with its own key.
+  Their version has to be that of the driver in nixpkgs, or evaluation fails.
 - `mocktail`: upstream's package from the pinned release tag, wrapped so the
   runtime and its helpers find their graphics libraries and each other.
 - `mocktail-vr`: pinned upstream VR source, pinned vendored dependencies, the
@@ -37,7 +40,8 @@ nix run /etc/nixos#update
 ```
 
 The updater checks all flake inputs and the pins for Mocktail, the CachyOS EAC
-kernel, T3 Code nightly, Pangolin Client, and Mocktail VR in a temporary copy.
+kernel with its NVIDIA modules, T3 Code nightly, Pangolin Client, and Mocktail
+VR in a temporary copy.
 It lists each proposed update with its current and new version or revision.
 It also compares this host's system-wide packages and per-user packages
 declared in NixOS under the current and proposed pins. The table shows version

@@ -48,12 +48,13 @@ def update_release_inputs(repo: Path) -> None:
 
 
 def update_cachyos_eac_kernel(repo: Path) -> None:
-    """Pin pkgs/linux-cachyos-eac to the kernel CachyOS currently publishes.
+    """Pin the CachyOS EAC kernel and its NVIDIA modules to what CachyOS currently publishes.
 
     The version and checksums come from the repository's package database.
     Nix checks the downloads against them, and the package's own build check
     then requires the kernel image to be signed under the pinned CachyOS EAC
     CA, so a kernel this machine's firmware would refuse never gets built in.
+    The NVIDIA modules only load into the kernel of their own release.
     """
     request = urllib.request.Request(
         f"{CACHYOS_REPO}/cachyos.db", headers={"User-Agent": "nixos-update"}
@@ -61,7 +62,8 @@ def update_cachyos_eac_kernel(repo: Path) -> None:
     with urllib.request.urlopen(request, timeout=60) as response:
         database = io.BytesIO(response.read())
 
-    found: dict[str, tuple[str, str]] = {}
+    names = ("linux-cachyos-eac", "linux-cachyos-eac-headers", "linux-cachyos-eac-nvidia-open")
+    found: dict[str, tuple[str, str, str]] = {}
     with tarfile.open(fileobj=database) as archive:
         for member in archive:
             if not member.name.endswith("/desc"):
@@ -71,17 +73,24 @@ def update_cachyos_eac_kernel(repo: Path) -> None:
                 lines = block.strip().split("\n")
                 if len(lines) >= 2 and lines[0].startswith("%"):
                     fields[lines[0].strip("%")] = lines[1]
-            if fields.get("NAME") in ("linux-cachyos-eac", "linux-cachyos-eac-headers"):
-                found[fields["NAME"]] = (fields["VERSION"], fields["SHA256SUM"])
+            if fields.get("NAME") in names:
+                found[fields["NAME"]] = (fields["VERSION"], fields["SHA256SUM"], fields["DESC"])
 
-    if len(found) != 2:
-        raise ValueError("linux-cachyos-eac or its headers are missing from the CachyOS repository")
-    full_version, kernel_sha256 = found["linux-cachyos-eac"]
-    headers_version, headers_sha256 = found["linux-cachyos-eac-headers"]
-    if headers_version != full_version:
+    if len(found) != len(names):
         raise ValueError(
-            f"CachyOS EAC kernel {full_version} and headers {headers_version} differ; try again later"
+            "linux-cachyos-eac, its headers or its NVIDIA modules are missing from the CachyOS repository"
         )
+    full_version, kernel_sha256, _ = found["linux-cachyos-eac"]
+    headers_version, headers_sha256, _ = found["linux-cachyos-eac-headers"]
+    nvidia_version, nvidia_sha256, nvidia_description = found["linux-cachyos-eac-nvidia-open"]
+    if not full_version == headers_version == nvidia_version:
+        raise ValueError(
+            f"CachyOS EAC kernel {full_version}, headers {headers_version} and NVIDIA modules"
+            f" {nvidia_version} differ; try again later"
+        )
+    driver = re.search(r"nvidia open modules of (\d+(?:\.\d+)+) driver", nvidia_description)
+    if not driver:
+        raise ValueError(f"No driver version in {nvidia_description!r}")
     match = re.fullmatch(r"(\d+(?:\.\d+)+)-(\d+)", full_version)
     if not match:
         raise ValueError(f"Unexpected CachyOS EAC kernel version: {full_version!r}")
@@ -110,8 +119,20 @@ def update_cachyos_eac_kernel(repo: Path) -> None:
     if text != original:
         package.write_text(text)
 
+    package = repo / "pkgs/linux-cachyos-eac-nvidia-open/default.nix"
+    original = text = package.read_text()
+    for pattern, replacement in (
+        (r'(\n  version = ")[^"]+(";)', driver.group(1)),
+        (r'(\n    hash = ")[^"]+(";)', sri(nvidia_sha256)),
+    ):
+        text, count = re.subn(pattern, lambda m: m.group(1) + replacement + m.group(2), text)
+        if count != 1:
+            raise ValueError(f"Could not update {package}: no single match for {pattern}")
+    if text != original:
+        package.write_text(text)
 
-PACKAGES = ("linux-cachyos-eac", "t3code", "pangolin-client", "mocktail-vr")
+
+PACKAGES = ("linux-cachyos-eac", "linux-cachyos-eac-nvidia-open", "t3code", "pangolin-client", "mocktail-vr")
 SOURCES = ("flake.nix", "flake.lock", *(f"pkgs/{name}/default.nix" for name in PACKAGES))
 
 
