@@ -11,7 +11,7 @@
 }:
 
 let
-  version = "262.2_1-1";
+  version = "263_1-1";
   signingKeyVersion = "1-2";
 
   # The CA certificate enrolled in this machine's Secure Boot database. The
@@ -36,7 +36,7 @@ stdenvNoCC.mkDerivation {
   srcs = [
     (fetchurl {
       urls = cachyosPackage "systemd-boot-cachyos-signed-${version}-x86_64.pkg.tar.zst";
-      hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY=";
+      hash = "sha256-KBh93vyXQdOQ/HLkceLXDz0mv6l9pv5kT6Kzr1iNZLE=";
     })
     (fetchurl {
       urls = cachyosPackage "cachyos-eac-signing-key-${signingKeyVersion}-any.pkg.tar.zst";
