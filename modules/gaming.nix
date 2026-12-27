@@ -28,6 +28,11 @@
     })
   ];
 
+  # Windows synchronisation primitives for Proton and Wine, which use
+  # /dev/ntsync when it exists. Nothing loads the module on its own. It comes
+  # with the CachyOS EAC kernel, signed like the rest of it (./eac.nix).
+  boot.kernelModules = [ "ntsync" ];
+
   programs = {
     steam = {
       enable = true;
