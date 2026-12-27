@@ -29,10 +29,12 @@ let
   modDirVersion = "${version}-${pkgrel}-cachyos-eac";
 
   # The mirror only carries the newest release; a release moves to the
-  # archive once it has been superseded.
+  # archive once it has been superseded. Ask the archive first: the mirror
+  # answers for a missing file with a web page instead of an error, so Nix
+  # would take that for the download and never try the next URL.
   cachyosPackage = file: [
-    "https://mirror.cachyos.org/repo/x86_64/cachyos/${file}"
     "https://archive.cachyos.org/archive/cachyos/${file}"
+    "https://mirror.cachyos.org/repo/x86_64/cachyos/${file}"
   ];
 
   src = fetchurl {

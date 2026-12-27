@@ -25,9 +25,10 @@ stdenvNoCC.mkDerivation {
   version = "620.85.02";
 
   src = fetchurl {
+    # Archive first, see ../linux-cachyos-eac.
     urls = [
-      "https://mirror.cachyos.org/repo/x86_64/cachyos/${file}"
       "https://archive.cachyos.org/archive/cachyos/${file}"
+      "https://mirror.cachyos.org/repo/x86_64/cachyos/${file}"
     ];
     hash = "sha256-dxkaQCSfpNBEEHbJ/JqpIvf8Daun8lU8y2XF8hmeSUw=";
   };
