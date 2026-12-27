@@ -35,4 +35,9 @@
     algorithm = "zstd";
     priority = 100;
   };
+
+  # The kernel turns zswap on by default. In front of zram it only compresses
+  # pages that zram then compresses again. Set through sysfs, so that the kernel
+  # command line stays as Easy Anti-Cheat's guide has it (../eac.nix).
+  boot.kernel.sysfs.module.zswap.parameters.enabled = false;
 }
