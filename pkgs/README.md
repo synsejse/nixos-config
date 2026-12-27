@@ -6,6 +6,8 @@ the packages; `../modules/apps.nix` selects desktop applications for this host.
 
 - `cachyos-eac-boot`: CachyOS's signed systemd-boot and the CachyOS EAC CA
   certificate, unmodified. `../modules/eac.nix` installs the loader on the ESP.
+  The build fails unless the certificate is the one enrolled in this machine's
+  firmware and the loader is signed under it.
 - `discord-phoenix`: Discord's native client from its stable channel, unmodified,
   in an FHS environment. Discord expires each build 14 days after making it, so
   update at least that often. Trimmed from nixpkgs PR #600743; use the nixpkgs
@@ -40,9 +42,9 @@ Run from any directory, without sudo:
 nix run /etc/nixos#update
 ```
 
-The updater checks all flake inputs and the pins for Mocktail, the CachyOS EAC
-kernel with its NVIDIA modules, Discord Phoenix, T3 Code nightly, Pangolin
-Client, and Mocktail VR in a temporary copy.
+The updater checks all flake inputs and the pins for Mocktail, CachyOS's signed
+boot loader, the CachyOS EAC kernel with its NVIDIA modules, Discord Phoenix,
+T3 Code nightly, Pangolin Client, and Mocktail VR in a temporary copy.
 It lists each proposed update with its current and new version or revision.
 It also compares this host's system-wide packages and per-user packages
 declared in NixOS under the current and proposed pins. The table shows version

@@ -7,9 +7,19 @@
   stdenvNoCC,
   fetchurl,
   zstd,
+  sbsigntool,
 }:
 
 let
+  version = "262.2_1-1";
+  signingKeyVersion = "1-2";
+
+  # The CA certificate enrolled in this machine's Secure Boot database. The
+  # firmware refuses anything signed under another one, so if CachyOS ever
+  # replaces it, enroll the new certificate (see ../../modules/eac.nix) before
+  # changing this.
+  enrolledCaSha256 = "2decb6430e3ad1221a4e6fd32000297f13be51dc76ab76f41f26fe44c5e836ad";
+
   # The mirror only carries the newest release; a release moves to the
   # archive once it has been superseded. Ask the archive first: the mirror
   # answers for a missing file with a web page instead of an error, so Nix
@@ -21,15 +31,15 @@ let
 in
 stdenvNoCC.mkDerivation {
   pname = "cachyos-eac-boot";
-  version = "262.2_1-1";
+  inherit version;
 
   srcs = [
     (fetchurl {
-      urls = cachyosPackage "systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst";
+      urls = cachyosPackage "systemd-boot-cachyos-signed-${version}-x86_64.pkg.tar.zst";
       hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY=";
     })
     (fetchurl {
-      urls = cachyosPackage "cachyos-eac-signing-key-1-2-any.pkg.tar.zst";
+      urls = cachyosPackage "cachyos-eac-signing-key-${signingKeyVersion}-any.pkg.tar.zst";
       hash = "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0=";
     })
   ];
@@ -53,6 +63,19 @@ stdenvNoCC.mkDerivation {
     install -Dm644 usr/share/cachyos-eac/cachyos-eac-ca.der $out/cachyos-eac-ca.der
     install -Dm644 usr/share/cachyos-eac/cachyos-eac-ca.crt $out/cachyos-eac-ca.crt
     runHook postInstall
+  '';
+
+  # Refuse to build a boot loader that the firmware would not start.
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ sbsigntool ];
+  installCheckPhase = ''
+    runHook preInstallCheck
+    if ! echo "${enrolledCaSha256}  $out/cachyos-eac-ca.der" | sha256sum --check --quiet; then
+      echo "CachyOS replaced its EAC CA certificate. Enroll the new one before updating." >&2
+      exit 1
+    fi
+    sbverify --cert $out/cachyos-eac-ca.crt $out/systemd-bootx64.efi
+    runHook postInstallCheck
   '';
 
   meta = {

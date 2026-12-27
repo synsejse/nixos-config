@@ -51,22 +51,14 @@ def update_release_inputs(repo: Path) -> None:
         flake.write_text(text)
 
 
-def update_cachyos_eac_kernel(repo: Path) -> None:
-    """Pin the CachyOS EAC kernel and its NVIDIA modules to what CachyOS currently publishes.
-
-    The version and checksums come from the repository's package database.
-    Nix checks the downloads against them, and the package's own build check
-    then requires the kernel image to be signed under the pinned CachyOS EAC
-    CA, so a kernel this machine's firmware would refuse never gets built in.
-    The NVIDIA modules only load into the kernel of their own release.
-    """
+def cachyos_packages(*names: str) -> dict[str, tuple[str, str, str]]:
+    """Read the version, checksum and description of packages from CachyOS's package database."""
     request = urllib.request.Request(
         f"{CACHYOS_REPO}/cachyos.db", headers={"User-Agent": "nixos-update"}
     )
     with urllib.request.urlopen(request, timeout=60) as response:
         database = io.BytesIO(response.read())
 
-    names = ("linux-cachyos-eac", "linux-cachyos-eac-headers", "linux-cachyos-eac-nvidia-open")
     found: dict[str, tuple[str, str, str]] = {}
     with tarfile.open(fileobj=database) as archive:
         for member in archive:
@@ -80,10 +72,63 @@ def update_cachyos_eac_kernel(repo: Path) -> None:
             if fields.get("NAME") in names:
                 found[fields["NAME"]] = (fields["VERSION"], fields["SHA256SUM"], fields["DESC"])
 
-    if len(found) != len(names):
-        raise ValueError(
-            "linux-cachyos-eac, its headers or its NVIDIA modules are missing from the CachyOS repository"
-        )
+    if missing := [name for name in names if name not in found]:
+        raise ValueError(f"Missing from the CachyOS repository: {', '.join(missing)}")
+    return found
+
+
+def sri(sha256: str) -> str:
+    return "sha256-" + base64.b64encode(bytes.fromhex(sha256)).decode()
+
+
+def update_cachyos_eac_boot(repo: Path) -> None:
+    """Pin CachyOS's signed systemd-boot and its EAC CA certificate to the current releases.
+
+    The package's own build check requires the certificate to be the one
+    enrolled in this machine's firmware and the loader to be signed under it,
+    so a loader the firmware would refuse never gets installed.
+    """
+    found = cachyos_packages("systemd-boot-cachyos-signed", "cachyos-eac-signing-key")
+    loader_version, loader_sha256, _ = found["systemd-boot-cachyos-signed"]
+    key_version, key_sha256, _ = found["cachyos-eac-signing-key"]
+    if not re.fullmatch(r"\d+(?:\.\d+)*_\d+-\d+", loader_version):
+        raise ValueError(f"Unexpected CachyOS systemd-boot version: {loader_version!r}")
+    if not re.fullmatch(r"\d+(?:\.\d+)*-\d+", key_version):
+        raise ValueError(f"Unexpected CachyOS EAC signing key version: {key_version!r}")
+
+    package = repo / "pkgs/cachyos-eac-boot/default.nix"
+    original = text = package.read_text()
+    for pattern, replacement in (
+        (r'(\n  version = ")[^"]+(";)', loader_version),
+        (r'(\n  signingKeyVersion = ")[^"]+(";)', key_version),
+        (
+            r'(cachyosPackage "systemd-boot-cachyos-signed-\$\{version\}-x86_64\.pkg\.tar\.zst";\n      hash = ")[^"]+(";)',
+            sri(loader_sha256),
+        ),
+        (
+            r'(cachyosPackage "cachyos-eac-signing-key-\$\{signingKeyVersion\}-any\.pkg\.tar\.zst";\n      hash = ")[^"]+(";)',
+            sri(key_sha256),
+        ),
+    ):
+        text, count = re.subn(pattern, lambda m: m.group(1) + replacement + m.group(2), text)
+        if count != 1:
+            raise ValueError(f"Could not update {package}: no single match for {pattern}")
+    if text != original:
+        package.write_text(text)
+
+
+def update_cachyos_eac_kernel(repo: Path) -> None:
+    """Pin the CachyOS EAC kernel and its NVIDIA modules to what CachyOS currently publishes.
+
+    The version and checksums come from the repository's package database.
+    Nix checks the downloads against them, and the package's own build check
+    then requires the kernel image to be signed under the pinned CachyOS EAC
+    CA, so a kernel this machine's firmware would refuse never gets built in.
+    The NVIDIA modules only load into the kernel of their own release.
+    """
+    found = cachyos_packages(
+        "linux-cachyos-eac", "linux-cachyos-eac-headers", "linux-cachyos-eac-nvidia-open"
+    )
     full_version, kernel_sha256, _ = found["linux-cachyos-eac"]
     headers_version, headers_sha256, _ = found["linux-cachyos-eac-headers"]
     nvidia_version, nvidia_sha256, nvidia_description = found["linux-cachyos-eac-nvidia-open"]
@@ -99,9 +144,6 @@ def update_cachyos_eac_kernel(repo: Path) -> None:
     if not match:
         raise ValueError(f"Unexpected CachyOS EAC kernel version: {full_version!r}")
     version, pkgrel = match.groups()
-
-    def sri(sha256: str) -> str:
-        return "sha256-" + base64.b64encode(bytes.fromhex(sha256)).decode()
 
     package = repo / "pkgs/linux-cachyos-eac/default.nix"
     original = text = package.read_text()
@@ -151,7 +193,7 @@ def update_discord_phoenix(repo: Path) -> None:
         raise ValueError(f"Unexpected Discord Phoenix download URL: {build['url']!r}")
     if not re.fullmatch(r"[0-9a-f]{64}", build["package_sha256"]):
         raise ValueError(f"Unexpected Discord Phoenix checksum: {build['package_sha256']!r}")
-    checksum = "sha256-" + base64.b64encode(bytes.fromhex(build["package_sha256"])).decode()
+    checksum = sri(build["package_sha256"])
 
     package = repo / "pkgs/discord-phoenix/default.nix"
     original = text = package.read_text()
@@ -167,6 +209,7 @@ def update_discord_phoenix(repo: Path) -> None:
 
 
 PACKAGES = (
+    "cachyos-eac-boot",
     "linux-cachyos-eac",
     "linux-cachyos-eac-nvidia-open",
     "discord-phoenix",
@@ -407,6 +450,7 @@ def check_source(repo: Path, label: str, *args: str) -> None:
 
 def update_sources(repo: Path) -> None:
     update_release_inputs(repo)
+    update_cachyos_eac_boot(repo)
     update_cachyos_eac_kernel(repo)
     update_discord_phoenix(repo)
     check_source(repo, "flake inputs", "nix", "flake", "update")
