@@ -7,7 +7,6 @@
       url = "github:ardia-browser/ardia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -26,7 +25,6 @@
     {
       self,
       nixpkgs,
-      chaotic,
       ...
     }@inputs:
     let
@@ -68,7 +66,6 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/nixos
-          chaotic.nixosModules.default
           inputs.spicetify-nix.nixosModules.default
           inputs.t3-discord.nixosModules.default
         ];

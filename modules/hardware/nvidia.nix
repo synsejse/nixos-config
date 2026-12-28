@@ -1,4 +1,4 @@
-# GeForce RTX 5080. Replaces ./amd.nix.
+# GeForce RTX 5080.
 {
   config,
   lib,
