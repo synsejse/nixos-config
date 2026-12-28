@@ -23,14 +23,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-    # Its documentation doesn't build without this. Changes nothing once nixpkgs
-    # has https://github.com/NixOS/nixpkgs/pull/607275. Remove it then.
-    (
-      python3
-      // {
-        doc = python3.doc.overrideAttrs { preBuildSphinx = "ln -s Doc/tools tools"; };
-      }
-    )
+    python3
     btop
     fastfetch
     git
