@@ -45,6 +45,11 @@ in
     "nvidia_drm"
   ];
 
+  # Keep up to 12 GB of compiled shaders. At the driver's default of 1 GB, games
+  # push each other's out and stutter while compiling them again. Every program
+  # needs the same value, as one without it cuts the cache back to 1 GB.
+  environment.sessionVariables.__GL_SHADER_DISK_CACHE_SIZE = "12000000000";
+
   hardware.nvidia = {
     # The RTX 50 series only works with the open kernel modules.
     open = true;

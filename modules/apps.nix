@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  options,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -25,6 +30,29 @@ in
     unzip
     zip
   ];
+
+  # T3 Code renders pages in a Chrome it downloads to ~/.t3/tools. That needs
+  # these on top of nix-ld's defaults; `t3 browser setup` only knows apt.
+  programs.nix-ld.libraries =
+    options.programs.nix-ld.libraries.default
+    ++ (with pkgs; [
+      alsa-lib
+      at-spi2-core
+      dbus
+      expat
+      glib
+      libgbm
+      libx11
+      libxcb
+      libxcomposite
+      libxdamage
+      libxext
+      libxfixes
+      libxkbcommon
+      libxrandr
+      nspr
+      nss
+    ]);
 
   environment.systemPackages = [
     inputs.ardia.packages.${system}.ardia

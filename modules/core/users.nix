@@ -6,7 +6,10 @@
     isNormalUser = true;
     autoSubUidGidRange = true;
     description = "synse";
-    extraGroups = [ "wheel" ];
+    extraGroups = [
+      "wheel"
+      "input"
+    ];
   };
 
   security.sudo.execWheelOnly = true;
