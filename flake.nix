@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     ardia = {
-      url = "github:ardia-browser/ardia";
+      url = "github:ardia-browser/ardia?dir=packaging/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     spicetify-nix = {
