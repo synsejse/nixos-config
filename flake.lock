@@ -8,11 +8,11 @@
       },
       "locked": {
         "dir": "packaging/nix",
-        "lastModified": 1798580168,
-        "narHash": "sha256-HDvZY6EKlJ9YVCOS8YmuZgz//zO7tmnhf0BUHCBwShQ=",
+        "lastModified": 1798696806,
+        "narHash": "sha256-foPTWOGk1CCb7qyr+skEOzNXn6su0zhxL/fDhPJdwiY=",
         "owner": "ardia-browser",
         "repo": "ardia",
-        "rev": "9ce0f5f6e39ef1a6d2f8cceaf430f16ef027bf86",
+        "rev": "5471e411835983d6ffc9e0029151a9f5908c9a31",
         "type": "github"
       },
       "original": {
@@ -41,11 +41,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798465808,
-        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
